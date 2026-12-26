@@ -9,7 +9,7 @@ describe("ho_cort atlas", {
   })
 
   it("has expected core rows", {
-    expect_gt(nrow(ho_cort()$core), 90)
+    expect_gt(nrow(ggseg.formats::atlas_core(ho_cort())), 90)
   })
 
   it("renders with ggseg", {
@@ -73,7 +73,7 @@ describe("ho2_cort atlas", {
   })
 
   it("has expected core rows", {
-    expect_gt(nrow(ho2_cort()$core), 90)
+    expect_gt(nrow(ggseg.formats::atlas_core(ho2_cort())), 90)
   })
 
   it("renders with ggseg", {
@@ -133,8 +133,12 @@ describe("ho2_sub atlas", {
     )
   })
 
-  it("draws each view once", {
-    expect_length(ggseg.formats::atlas_views(ho2_sub()), 4)
+  it("draws every structure once per view, in each plane kept", {
+    atlas <- ho2_sub()
+    planes <- sub("_\\d+$", "", ggseg.formats::atlas_views(atlas))
+    expect_setequal(planes, c("axial", "coronal", "sagittal"))
+    expect_length(ggseg.formats::atlas_undrawn(atlas), 0)
+    expect_false(anyDuplicated(ggseg.formats::atlas_views(atlas)) > 0)
   })
 
   it("renders with ggseg", {
