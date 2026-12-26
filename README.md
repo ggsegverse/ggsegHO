@@ -10,7 +10,7 @@
 [![r-universe](https://ggsegverse.r-universe.dev/badges/ggsegHO.png)](https://ggsegverse.r-universe.dev/ggsegHO)
 <!-- badges: end -->
 
-Harvard-Oxford cortical and subcortical atlases for the ggseg ecosystem.
+Harvard-Oxford cortical and subcortical atlases for the ggsegverse.
 Includes the original Harvard-Oxford atlas (FSL) and the Harvard-Oxford
 Atlas 2.0 (HOA-2).
 

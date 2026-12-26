@@ -1,3 +1,7 @@
+# ggsegHO 3.0.1
+
+- The package describes itself as part of the ggsegverse
+
 # ggsegHO 3.0.0
 
 * `ho_cort`, `ho_sub`, `ho2_cort` and `ho2_sub` are rebuilt with the current
