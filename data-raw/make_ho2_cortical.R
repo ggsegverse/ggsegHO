@@ -149,20 +149,31 @@ cort_atlases <- create_wholebrain_from_volume(
   input_lut = combined_lut[combined_lut$type == "cortical", ],
   atlas_name = "ho2_cortical",
   output_dir = work_dir,
-  regheader = TRUE,
-  cortical_labels = combined_lut$idx[combined_lut$type == "cortical"],
-  subcortical_labels = integer(0),
+  projection_opts = list(registration = "header"),
+  labels = list(
+    cortical = combined_lut$label[combined_lut$type == "cortical"],
+    subcortical = character(0)
+  ),
   skip_existing = TRUE,
   cleanup = FALSE,
   verbose = TRUE,
   steps = 1:3
 )
 
+# Geometry polishing is a post-creation step, not part of the pipeline, so
+# retuning it is seconds rather than a rebuild. Simplify before smoothing, or
+# the dropped vertices put the voxel staircase back. These are the values
+# ho_cort is built with in make_ho.R.
 .ho2_cort <- cort_atlases$cortical
-.ho2_cort$core$region <- gsub("^[lr]h_", "", .ho2_cort$core$label)
+# `region` is derived from the label by the pipeline, hemisphere prefix
+# already dropped, so it needs no rewriting. Polish with the two-budget
+# recipe the other cortical atlases use.
+.ho2_cort <- .ho2_cort |>
+  atlas_polish(keep = 0.4, pattern = context_pattern) |>
+  atlas_polish(keep = 0.1, exclude = context_pattern)
 
 cli::cli_alert_success(
-  "Cortical: {nrow(.ho2_cort$core)} regions"
+  "Cortical: {length(ggseg.formats::atlas_labels(.ho2_cort))} regions"
 )
 
 # --- Save -------------------------------------------------------------------

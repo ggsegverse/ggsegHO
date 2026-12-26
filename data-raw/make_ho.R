@@ -140,10 +140,12 @@ ho <- create_wholebrain_from_volume(
 # --- Post-processing: smooth and simplify outside the pipeline ---
 
 .ho_cort <- ho$cortical
-.ho_cort$core$region <- gsub("^[lr]h_", "", .ho_cort$core$label)
+# `region` is derived from the label by the pipeline, hemisphere prefix
+# already dropped, so it needs no rewriting. Polish with the two-budget
+# recipe the other cortical atlases use.
 .ho_cort <- .ho_cort |>
-  atlas_simplify(keep = 0.3) |>
-  atlas_smooth(smoothness = 0.4)
+  atlas_polish(keep = 0.4, pattern = context_pattern) |>
+  atlas_polish(keep = 0.1, exclude = context_pattern)
 
 # --- Subcortical on grey-brain anatomical context ---
 # The HO subcortical structures are aseg-equivalent, so rather than let them
@@ -218,10 +220,6 @@ ho_sub_raw <- create_subcortical_from_volume(
   skip_existing = TRUE,
   cleanup = FALSE
 )
-focus_re <- paste0(
-  "Thalamus|Caudate|Putamen|Pallidum|Hippocampus|Amygdala|",
-  "Accumbens|Brain-Stem"
-)
 # Smoothing, dilation and vertex reduction all happen here rather than in the
 # pipeline, so retuning any of them is seconds rather than a rebuild.
 #
@@ -229,15 +227,53 @@ focus_re <- paste0(
 # brain is not, since dilating a silhouette closes its sulci. Neither is it
 # smoothed at full strength: these are the values the bundled aseg uses.
 .ho_sub <- ho_sub_raw |>
-  aseg_context(focus = focus_re, match_on = "label") |>
+  # `prepare_subcortical_mni152()` declares every `aseg` structure it kept as
+  # context, the cerebral white matter included, so the inside of the cortical
+  # ribbon arrives filled in and reads as a blob. Punch it out, then drop the
+  # structures this atlas does not want behind its parcels. The punch comes
+  # first: remove the white matter and there is nothing left to subtract.
+  # Only the cerebral white matter goes. The cerebellum stays: this atlas
+  # has cerebellar parcels, so the fossa is content, not backdrop clutter.
+  ggseg.formats::atlas_region_op(
+    x = "Cerebral-Cortex$",
+    y = "Cerebral-White-Matter$",
+    action = "difference",
+    into = "cortex"
+  ) |>
+  ggseg.formats::atlas_region_remove(
+    paste(
+      "Cerebral-Cortex$",
+      "Cerebral-White-Matter",
+      "WM-hypointensities",
+      "-Ventricle",
+      "-Vent$",
+      "CSF",
+      "choroid-plexus",
+      "vessel",
+      "CC_",
+      sep = "|"
+    ),
+    match_on = "label"
+  ) |>
   atlas_view_gather() |>
-  atlas_dilate(0.6, exclude = "^cortex") |>
-  atlas_simplify(keep = 0.2, labels = "^cortex") |>
-  atlas_simplify(keep = 0.25, exclude = "^cortex") |>
-  atlas_smooth(smoothness = 0.4)
+  atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.25, exclude = ggseg.formats::context()) |>
+  atlas_smooth(smoothness = 0.4) |>
+  # Two slabs of the six draw all 15 structures between them, one of each
+  # plane. The other four repeated what these already show.
+  atlas_view_keep(c("axial_2", "coronal_2"))
 
-cat("Cortical regions:", nrow(.ho_cort$core), "\n")
-cat("Subcortical regions:", nrow(.ho_sub$core), "\n")
+undrawn <- ggseg.formats::atlas_undrawn(.ho_sub)
+if (length(undrawn)) {
+  cli::cli_abort(c(
+    "The kept slabs no longer draw every structure.",
+    "x" = "Undrawn: {.val {undrawn}}"
+  ))
+}
+
+cat("Cortical regions:", length(ggseg.formats::atlas_labels(.ho_cort)), "\n")
+cat("Subcortical regions:", length(ggseg.formats::atlas_labels(.ho_sub)), "\n")
 
 # --- Save ---
 # Pull in the HOA-2 atlases built by the make_ho2_* scripts so rebuilding the

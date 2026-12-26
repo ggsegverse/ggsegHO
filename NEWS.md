@@ -1,3 +1,12 @@
+# ggsegHO 3.0.0
+
+* `ho_cort`, `ho_sub`, `ho2_cort` and `ho2_sub` are rebuilt with the current
+  ggseg.extra pipeline as S7 `ggseg_atlas` objects; `region` follows the
+  label/region/display contract and `display` keeps the source spelling. The
+  cortical geometry is polished (simplified and smoothed) and `ho_sub` keeps
+  only the two slabs that draw every structure. Requires
+  ggseg.formats >= 0.0.4.9073.
+
 # ggsegHO 2.1.0
 
 ## Atlas naming
