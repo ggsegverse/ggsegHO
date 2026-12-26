@@ -100,7 +100,8 @@ describe("ho2_sub atlas", {
       grep(
         "Cerebellar",
         ggseg.formats::atlas_labels(ho2_sub()),
-        value = TRUE
+        value = TRUE,
+        fixed = TRUE
       ),
       c(
         "Cerebellar_Cortex_Left",
