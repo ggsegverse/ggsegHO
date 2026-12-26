@@ -25,7 +25,7 @@ knitr::opts_chunk$set(
 <!-- badges: end -->
 
 Harvard-Oxford cortical and subcortical atlases for the
-ggseg ecosystem. Includes the original Harvard-Oxford atlas (FSL) and
+ggsegverse. Includes the original Harvard-Oxford atlas (FSL) and
 the Harvard-Oxford Atlas 2.0 (HOA-2).
 
 ## Installation
