@@ -25,3 +25,12 @@ hoSub()
 ## Value
 
 The renamed atlas, invisibly identical to what the new name returns.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+hoCort()
+hoSub()
+} # }
+```
