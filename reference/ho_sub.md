@@ -44,22 +44,22 @@ ho_sub()
 #> Type: subcortical
 #> Regions: 8
 #> Hemispheres: left, NA, right
-#> Views: axial_1, axial_2, axial_3, coronal_1, coronal_2, coronal_3
+#> Views: axial_2, coronal_2
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi      region            label
-#> 1   left    thalamus    Left-Thalamus
-#> 2   left     caudate     Left-Caudate
-#> 3   left     putamen     Left-Putamen
-#> 4   left    pallidum    Left-Pallidum
-#> 5   <NA>  brain stem       Brain-Stem
-#> 6   left hippocampus Left-Hippocampus
-#> 7   left    amygdala    Left-Amygdala
-#> 8   left   accumbens   Left-Accumbens
-#> 9  right    thalamus   Right-Thalamus
-#> 10 right     caudate    Right-Caudate
+#>     hemi      region            label     display
+#> 1   left    thalamus    Left-Thalamus    Thalamus
+#> 2   left     caudate     Left-Caudate     Caudate
+#> 3   left     putamen     Left-Putamen     Putamen
+#> 4   left    pallidum    Left-Pallidum    Pallidum
+#> 5   <NA>  brain stem       Brain-Stem  Brain-Stem
+#> 6   left hippocampus Left-Hippocampus Hippocampus
+#> 7   left    amygdala    Left-Amygdala    Amygdala
+#> 8   left   accumbens   Left-Accumbens   Accumbens
+#> 9  right    thalamus   Right-Thalamus    Thalamus
+#> 10 right     caudate    Right-Caudate     Caudate
 #> ... with 5 more rows
 plot(ho_sub())
 ```

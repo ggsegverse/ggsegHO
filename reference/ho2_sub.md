@@ -54,22 +54,22 @@ ho2_sub()
 #> Type: subcortical
 #> Regions: 12
 #> Hemispheres: left, right, NA
-#> Views: axial_1, axial_2, coronal_1, sagittal_1
+#> Views: axial_1, coronal_1, sagittal_1
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (meshes)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>     hemi            region                   label
-#> 1   left nucleus accumbens  Nucleus_Accumbens_Left
-#> 2  right nucleus accumbens Nucleus_Accumbens_Right
-#> 3   left           caudate            Caudate_Left
-#> 4  right           caudate           Caudate_Right
-#> 5   left           putamen            Putamen_Left
-#> 6  right           putamen           Putamen_Right
-#> 7   left   globus pallidus    Globus_Pallidus_Left
-#> 8  right   globus pallidus   Globus_Pallidus_Right
-#> 9   <NA>         brainstem               Brainstem
-#> 10  left          thalamus           Thalamus_Left
+#>     hemi            region                   label           display
+#> 1   left nucleus accumbens  Nucleus_Accumbens_Left Nucleus_Accumbens
+#> 2  right nucleus accumbens Nucleus_Accumbens_Right Nucleus_Accumbens
+#> 3   left           caudate            Caudate_Left           Caudate
+#> 4  right           caudate           Caudate_Right           Caudate
+#> 5   left           putamen            Putamen_Left           Putamen
+#> 6  right           putamen           Putamen_Right           Putamen
+#> 7   left   globus pallidus    Globus_Pallidus_Left   Globus_Pallidus
+#> 8  right   globus pallidus   Globus_Pallidus_Right   Globus_Pallidus
+#> 9   <NA>         brainstem               Brainstem         Brainstem
+#> 10  left          thalamus           Thalamus_Left          Thalamus
 #> ... with 13 more rows
 plot(ho2_sub())
 ```

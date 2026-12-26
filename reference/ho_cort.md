@@ -42,7 +42,7 @@ ho_cort()
 #> 
 #> ── ho_cortical ggseg atlas ─────────────────────────────────────────────────────
 #> Type: cortical
-#> Regions: 49
+#> Regions: 48
 #> Hemispheres: left, right
 #> Views: inferior, lateral, medial, superior
 #> Palette: ✔
@@ -50,16 +50,16 @@ ho_cort()
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
 #>    hemi                                   region
-#> 1  left                             Frontal_Pole
-#> 2  left                           Insular_Cortex
-#> 3  left                   Superior_Frontal_Gyrus
-#> 4  left                     Middle_Frontal_Gyrus
-#> 5  left Inferior_Frontal_Gyrus_pars_triangularis
-#> 6  left  Inferior_Frontal_Gyrus_pars_opercularis
-#> 7  left                         Precentral_Gyrus
-#> 8  left                            Temporal_Pole
-#> 9  left         Superior_Temporal_Gyrus_anterior
-#> 10 left        Superior_Temporal_Gyrus_posterior
+#> 1  left                             frontal pole
+#> 2  left                           insular cortex
+#> 3  left                   superior frontal gyrus
+#> 4  left                     middle frontal gyrus
+#> 5  left inferior frontal gyrus pars triangularis
+#> 6  left  inferior frontal gyrus pars opercularis
+#> 7  left                         precentral gyrus
+#> 8  left                            temporal pole
+#> 9  left         superior temporal gyrus anterior
+#> 10 left        superior temporal gyrus posterior
 #>                                          label
 #> 1                              lh_Frontal_Pole
 #> 2                            lh_Insular_Cortex
@@ -71,6 +71,17 @@ ho_cort()
 #> 8                             lh_Temporal_Pole
 #> 9          lh_Superior_Temporal_Gyrus_anterior
 #> 10        lh_Superior_Temporal_Gyrus_posterior
-#> ... with 88 more rows
+#>                                     display
+#> 1                              Frontal_Pole
+#> 2                            Insular_Cortex
+#> 3                    Superior_Frontal_Gyrus
+#> 4                      Middle_Frontal_Gyrus
+#> 5  Inferior_Frontal_Gyrus_pars_triangularis
+#> 6   Inferior_Frontal_Gyrus_pars_opercularis
+#> 7                          Precentral_Gyrus
+#> 8                             Temporal_Pole
+#> 9          Superior_Temporal_Gyrus_anterior
+#> 10        Superior_Temporal_Gyrus_posterior
+#> ... with 86 more rows
 plot(ho_cort())
 ```

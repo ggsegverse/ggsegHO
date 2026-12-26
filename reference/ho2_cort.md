@@ -40,26 +40,26 @@ Other cortical_atlases:
 ``` r
 ho2_cort()
 #> 
-#> ── ho2_cort_cortical ggseg atlas ───────────────────────────────────────────────
+#> ── ho2_cortical_cortical ggseg atlas ───────────────────────────────────────────
 #> Type: cortical
-#> Regions: 99
+#> Regions: 49
 #> Hemispheres: left, right
 #> Views: inferior, lateral, medial, superior
 #> Palette: ✔
 #> Rendering: ✔ ggseg
 #> ✔ ggseg3d (vertices)
 #> ────────────────────────────────────────────────────────────────────────────────
-#>    hemi    region        label
-#> 1  left   fp left   lh_FP_Left
-#> 2  left   f1 left   lh_F1_Left
-#> 3  left   f2 left   lh_F2_Left
-#> 4  left  f3t left  lh_F3t_Left
-#> 5  left  f3o left  lh_F3o_Left
-#> 6  left foct left lh_FOCt_Left
-#> 7  left   fo left   lh_FO_Left
-#> 8  left   co left   lh_CO_Left
-#> 9  left   po left   lh_PO_Left
-#> 10 left   pp left   lh_PP_Left
-#> ... with 92 more rows
+#>    hemi region        label display
+#> 1  left     fp   lh_FP_Left      FP
+#> 2  left     f1   lh_F1_Left      F1
+#> 3  left     f2   lh_F2_Left      F2
+#> 4  left    f3t  lh_F3t_Left     F3t
+#> 5  left    f3o  lh_F3o_Left     F3o
+#> 6  left   foct lh_FOCt_Left    FOCt
+#> 7  left     fo   lh_FO_Left      FO
+#> 8  left     co   lh_CO_Left      CO
+#> 9  left     po   lh_PO_Left      PO
+#> 10 left     pp   lh_PP_Left      PP
+#> ... with 88 more rows
 plot(ho2_cort())
 ```
