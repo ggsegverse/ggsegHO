@@ -27,4 +27,10 @@ ggsegverse:
 
 The old names still return the same atlas, with a warning.
 }
+\examples{
+\dontrun{
+hoCort()
+hoSub()
+}
+}
 \keyword{internal}

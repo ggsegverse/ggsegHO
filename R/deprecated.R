@@ -14,6 +14,11 @@
 #'
 #' @return The renamed atlas, invisibly identical to what the new name
 #'   returns.
+#' @examples
+#' \dontrun{
+#' hoCort()
+#' hoSub()
+#' }
 #' @name ggsegHO-deprecated
 #' @keywords internal
 NULL
