@@ -4,6 +4,7 @@
   "identifier": "ggsegHO",
   "description": "Harvard-Oxford cortical and subcortical atlases for the 'ggseg' ecosystem. Includes the original Harvard-Oxford atlas (FSL) and the Harvard-Oxford Atlas 2.0 (HOA-2, Rushmore et al. 2022) as 'ggseg_atlas' objects with 2D polygon and 3D mesh geometry.",
   "name": "ggsegHO: Harvard-Oxford Atlas for the 'ggseg' Ecosystem",
+  "relatedLink": "https://ggsegverse.github.io/ggsegHO/",
   "codeRepository": "https://github.com/ggsegverse/ggsegHO",
   "issueTracker": "https://github.com/ggsegverse/ggsegHO/issues",
   "license": "https://spdx.org/licenses/MIT",
@@ -162,7 +163,7 @@
     },
     "SystemRequirements": null
   },
-  "fileSize": "5086.851KB",
+  "fileSize": "5086.957KB",
   "releaseNotes": "https://github.com/ggsegverse/ggsegHO/blob/main/NEWS.md",
   "readme": "https://github.com/ggsegverse/ggsegHO/blob/main/README.md",
   "contIntegration": "https://github.com/ggsegverse/ggsegHO/actions/workflows/R-CMD-check.yaml"
