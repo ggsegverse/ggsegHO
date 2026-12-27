@@ -15,12 +15,12 @@ Source:
 
 Mowinckel A, Vidal-Pineiro D (2026). *ggsegHO: Harvard-Oxford Atlas for
 the 'ggseg' Ecosystem*. R package version 3.0.1,
-<https://github.com/ggsegverse/ggsegHO>.
+<https://ggsegverse.github.io/ggsegHO/>.
 
     @Manual{,
       title = {ggsegHO: Harvard-Oxford Atlas for the 'ggseg' Ecosystem},
       author = {Athanasia Mo Mowinckel and Didac Vidal-Pineiro},
       year = {2026},
       note = {R package version 3.0.1},
-      url = {https://github.com/ggsegverse/ggsegHO},
+      url = {https://ggsegverse.github.io/ggsegHO/},
     }
