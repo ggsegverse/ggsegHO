@@ -39,6 +39,7 @@ pak::pak("ggsegverse/ggsegHO")
 
 ``` r
 library(ggseg)
+library(ggseg.formats)
 library(ggsegHO)
 
 plot(ho_cort())
