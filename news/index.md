@@ -86,8 +86,10 @@
   Retuning it no longer means rebuilding the atlas.
 
 - **The panels are grouped by plane** - two axial, then the coronal,
-  then the sagittal. `atlas_view_gather()` now leaves the geometry rows
-  in layout order (ggseg.formats 0.0.4.9004), and
+  then the sagittal.
+  [`atlas_view_gather()`](https://ggsegverse.github.io/ggseg.formats/reference/view_manipulation.html)
+  now leaves the geometry rows in layout order (ggseg.formats
+  0.0.4.9004), and
   [`ggseg::geom_brain()`](https://ggsegverse.github.io/ggseg/reference/ggbrain.html)
   follows them.
 
