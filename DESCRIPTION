@@ -32,8 +32,9 @@ Remotes:
     ggsegverse/ggseg,
     ggsegverse/ggseg.formats,
     ggsegverse/ggseg3d
-URL: https://github.com/ggsegverse/ggsegHO
+URL: https://ggsegverse.github.io/ggsegHO/, https://github.com/ggsegverse/ggsegHO
 BugReports: https://github.com/ggsegverse/ggsegHO/issues
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Config/testthat/edition: 3
+Config/Needs/website: ggsegverse/ggseg.docs
