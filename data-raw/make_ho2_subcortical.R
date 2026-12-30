@@ -96,10 +96,10 @@ if (status != 0 || !file.exists(on_mni1mm)) {
 
 merged <- prepare_subcortical_mni152(
   input_volume = on_mni1mm,
-  labels = ids,
+  idx = ids,
   lut = lut,
-  replace_labels = c(
-    aseg_subcortical_labels(),
+  replace_idx = c(
+    aseg_subcortical_idx(),
     16L,
     28L,
     60L,
@@ -128,7 +128,7 @@ raw <- create_subcortical_from_volume(
   input_volume = merged,
   atlas_name = "ho2_sub",
   output_dir = work_dir,
-  slabs = slabs,
+  views = slabs,
   skip_existing = FALSE,
   cleanup = FALSE
 )
@@ -184,7 +184,7 @@ raw <- create_subcortical_from_volume(
   # more back than the simplification saved. Simplify before smoothing, or
   # the dropped vertices put the voxel staircase back.
   atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
-  atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.2, pattern = ggseg.formats::context()) |>
   atlas_simplify(keep = 0.25, exclude = ggseg.formats::context()) |>
   atlas_smooth(smoothness = 0.4) |>
   # Three slabs of the four draw all 23 structures between them, one of each

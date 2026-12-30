@@ -150,7 +150,7 @@ cort_atlases <- create_wholebrain_from_volume(
   atlas_name = "ho2_cortical",
   output_dir = work_dir,
   projection_opts = list(registration = "header"),
-  labels = list(
+  force_type = list(
     cortical = combined_lut$label[combined_lut$type == "cortical"],
     subcortical = character(0)
   ),
