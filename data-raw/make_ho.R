@@ -200,12 +200,12 @@ foc_lut <- data.frame(
 # lumped subcortical structures.
 merged <- prepare_subcortical_mni152(
   input_volume = sub_mni,
-  labels = new_ids,
+  idx = new_ids,
   lut = foc_lut,
-  replace_labels = c(aseg_subcortical_labels(), 16L)
+  replace_idx = c(aseg_subcortical_idx(), 16L)
 )
 
-sub_slabs <- subcortical_slabs(
+sub_slabs <- subcortical_views(
   merged$volume,
   labels = new_ids,
   coronal = 3,
@@ -216,7 +216,7 @@ ho_sub_raw <- create_subcortical_from_volume(
   input_volume = merged,
   atlas_name = "ho_sub",
   output_dir = "data-raw",
-  slabs = sub_slabs,
+  views = sub_slabs,
   skip_existing = TRUE,
   cleanup = FALSE
 )
@@ -257,7 +257,7 @@ ho_sub_raw <- create_subcortical_from_volume(
   ) |>
   atlas_view_gather() |>
   atlas_dilate(0.6, exclude = ggseg.formats::context()) |>
-  atlas_simplify(keep = 0.2, labels = ggseg.formats::context()) |>
+  atlas_simplify(keep = 0.2, pattern = ggseg.formats::context()) |>
   atlas_simplify(keep = 0.25, exclude = ggseg.formats::context()) |>
   atlas_smooth(smoothness = 0.4) |>
   # Two slabs of the six draw all 15 structures between them, one of each
